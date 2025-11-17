@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/9589edb4-93c4-433f-8b85-6054ac847cda/console.sql" value="9589edb4-93c4-433f-8b85-6054ac847cda" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/9589edb4-93c4-433f-8b85-6054ac847cda/console_1.sql" value="9589edb4-93c4-433f-8b85-6054ac847cda" />
+    <file url="file://$PROJECT_DIR$/src/main/java/com/example/mophaneprimaryschooladministrationsystem/dao/ClassDAO.java" value="9589edb4-93c4-433f-8b85-6054ac847cda" />
+    <file url="file://$PROJECT_DIR$/src/main/java/com/example/mophaneprimaryschooladministrationsystem/dao/GradeDAO.java" value="9589edb4-93c4-433f-8b85-6054ac847cda" />
+    <file url="file://$PROJECT_DIR$/src/main/java/com/example/mophaneprimaryschooladministrationsystem/dao/ParentDAO.java" value="9589edb4-93c4-433f-8b85-6054ac847cda" />
+    <file url="file://$PROJECT_DIR$/src/main/java/com/example/mophaneprimaryschooladministrationsystem/dao/StudentDAO.java" value="9589edb4-93c4-433f-8b85-6054ac847cda" />
+    <file url="file://$PROJECT_DIR$/src/main/java/com/example/mophaneprimaryschooladministrationsystem/dao/SubjectDAO.java" value="9589edb4-93c4-433f-8b85-6054ac847cda" />
+    <file url="file://$PROJECT_DIR$/src/main/java/com/example/mophaneprimaryschooladministrationsystem/dao/TeacherDAO.java" value="9589edb4-93c4-433f-8b85-6054ac847cda" />
+    <file url="file://$PROJECT_DIR$/src/main/java/com/example/mophaneprimaryschooladministrationsystem/dao/UserDAO.java" value="9589edb4-93c4-433f-8b85-6054ac847cda" />
+    <file url="file://$PROJECT_DIR$/src/main/resources/sql/database-setup.sql" value="9589edb4-93c4-433f-8b85-6054ac847cda" />
+  </component>
+</project>

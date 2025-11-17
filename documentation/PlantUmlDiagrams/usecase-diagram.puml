@@ -1,0 +1,78 @@
+@startuml UseCase-Diagram
+!define RECTANGLE class
+
+title Mophane Primary School Administration System - Use Cases
+
+left to right direction
+
+actor Admin as admin
+actor Teacher as teacher
+actor Parent as parent
+
+package "School Administration System" {
+
+    ' Admin Use Cases
+    usecase (Login/Logout) as UC1
+    usecase (Manage Students) as UC2
+    usecase (Manage Teachers) as UC3
+    usecase (Manage Classes) as UC4
+    usecase (Manage Subjects) as UC5
+    usecase (Enroll Students) as UC6
+    usecase (View All Reports) as UC7
+    usecase (Assign Grades) as UC8
+    usecase (Delete Records) as UC9
+
+    ' Teacher Use Cases
+    usecase (View Assigned Classes) as UC10
+    usecase (Grade Students) as UC11
+    usecase (Update Student Info) as UC12
+    usecase (View Student Progress) as UC13
+
+    ' Parent Use Cases
+    usecase (Register Account) as UC14
+    usecase (View Child Progress) as UC15
+    usecase (View Child Grades) as UC16
+    usecase (View Class Information) as UC17
+
+    ' Shared Use Cases
+    usecase (Search Students) as UC18
+    usecase (Search Teachers) as UC19
+    usecase (Search Classes) as UC20
+    usecase (Search Subjects) as UC21
+}
+
+' Admin relationships
+admin --> UC1
+admin --> UC2
+admin --> UC3
+admin --> UC4
+admin --> UC5
+admin --> UC6
+admin --> UC7
+admin --> UC8
+admin --> UC9
+admin --> UC18
+admin --> UC19
+admin --> UC20
+admin --> UC21
+
+' Teacher relationships
+teacher --> UC1
+teacher --> UC10
+teacher --> UC11
+teacher --> UC12
+teacher --> UC13
+teacher --> UC18
+
+' Parent relationships
+parent --> UC1
+parent --> UC14
+parent --> UC15
+parent --> UC16
+parent --> UC17
+
+' Include relationships
+UC2 ..> UC6 : <<include>>
+UC11 ..> UC13 : <<include>>
+
+@enduml

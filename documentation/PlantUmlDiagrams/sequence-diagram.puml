@@ -1,0 +1,76 @@
+@startuml Sequence-Diagram
+
+title User Login and View Student Progress - Sequence Diagram
+
+actor User
+participant LoginServlet
+participant SessionManager
+participant UserDAO
+participant Database
+participant DashboardServlet
+participant StudentDAO
+participant ProgressView
+
+== Authentication Phase ==
+
+User -> LoginServlet: login(username, password)
+activate LoginServlet
+
+LoginServlet -> UserDAO: authenticateUser(credentials)
+activate UserDAO
+
+UserDAO -> Database: SELECT * FROM users WHERE username=?
+activate Database
+Database --> UserDAO: userRecord
+deactivate Database
+
+UserDAO --> LoginServlet: User object
+deactivate UserDAO
+
+LoginServlet -> SessionManager: createSession(user)
+activate SessionManager
+SessionManager --> LoginServlet: sessionId
+deactivate SessionManager
+
+LoginServlet --> User: redirect to dashboard
+deactivate LoginServlet
+
+== Student Progress Viewing Phase ==
+
+User -> DashboardServlet: viewStudentProgress(studentId)
+activate DashboardServlet
+
+DashboardServlet -> SessionManager: validateSession(sessionId)
+activate SessionManager
+SessionManager --> DashboardServlet: session valid
+deactivate SessionManager
+
+DashboardServlet -> StudentDAO: getStudentDetails(studentId)
+activate StudentDAO
+
+StudentDAO -> Database: SELECT * FROM students WHERE id=?
+activate Database
+Database --> StudentDAO: studentData
+deactivate Database
+
+StudentDAO -> Database: SELECT * FROM grades WHERE student_id=?
+activate Database
+Database --> StudentDAO: gradeData
+deactivate Database
+
+StudentDAO -> Database: SELECT * FROM subjects s JOIN grades g ON s.id=g.subject_id
+activate Database
+Database --> StudentDAO: subjectGrades
+deactivate Database
+
+StudentDAO --> DashboardServlet: StudentProgressData
+deactivate StudentDAO
+
+DashboardServlet -> ProgressView: renderProgressPage(progressData)
+activate ProgressView
+ProgressView --> User: displayProgressPage
+deactivate ProgressView
+
+deactivate DashboardServlet
+
+@enduml

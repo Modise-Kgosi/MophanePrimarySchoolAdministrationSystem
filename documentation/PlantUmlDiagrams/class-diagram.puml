@@ -1,0 +1,122 @@
+@startuml Class-Diagram
+
+title Mophane Primary School Administration System - Class Diagram
+
+class User {
+    -int id
+    -String username
+    -String password
+    -String role
+    -String email
+    -Date createdAt
+    +login(username, password): boolean
+    +logout(): void
+    +validateCredentials(): boolean
+}
+
+class Student {
+    -int studentId
+    -String name
+    -String surname
+    -String birthCertNo
+    -String gender
+    -Date dateOfBirth
+    -String address
+    -String guardianName
+    -String guardianContact
+    -String guardianEmail
+    -Date registrationDate
+    -String status
+    -int classId
+    -double averageGrade
+    -String notes
+    +calculateAverageGrade(): double
+    +updateStatus(status): void
+    +enrollInClass(classId): void
+}
+
+class Teacher {
+    -int teacherId
+    -String name
+    -String surname
+    -String omangPassport
+    -String gender
+    -Date dateOfBirth
+    -String address
+    -String contact
+    -String email
+    -String qualifications
+    -Date joinDate
+    +assignToClass(classId): void
+    +addQualification(qualification): void
+    +getAssignedClasses(): List<Class>
+}
+
+class Administrator {
+    -int adminId
+    -String name
+    -String surname
+    -String employeeId
+    -String contact
+    -String email
+    +manageStudents(): void
+    +manageTeachers(): void
+    +manageClasses(): void
+    +generateReports(): void
+}
+
+class Class {
+    -int classId
+    -String className
+    -int teacherId
+    -int capacity
+    -int currentEnrollment
+    +addStudent(studentId): boolean
+    +removeStudent(studentId): void
+    +getTopStudents(count): List<Student>
+    +getClassAverage(): double
+}
+
+class Subject {
+    -int subjectId
+    -String subjectName
+    -String description
+    -int credits
+    +validateSubject(): boolean
+}
+
+class Grade {
+    -int gradeId
+    -int studentId
+    -int subjectId
+    -double grade
+    -Date dateRecorded
+    -String remarks
+    +calculateGPA(): double
+    +validateGrade(): boolean
+}
+
+class Enrollment {
+    -int enrollmentId
+    -int studentId
+    -int classId
+    -Date enrollmentDate
+    -String status
+}
+
+' Relationships
+User ||--o{ Student : "parent accesses"
+User ||--o{ Teacher : "teacher login"
+User ||--o{ Administrator : "admin login"
+
+Teacher ||--o{ Class : "teaches"
+Class ||--o{ Student : "contains"
+Student ||--o{ Grade : "receives"
+Subject ||--o{ Grade : "graded in"
+Class ||--o{ Subject : "offers"
+Student ||--o{ Enrollment : "enrolled through"
+Class ||--o{ Enrollment : "has enrollments"
+
+Teacher }|--o{ Subject : "qualified to teach"
+
+@enduml

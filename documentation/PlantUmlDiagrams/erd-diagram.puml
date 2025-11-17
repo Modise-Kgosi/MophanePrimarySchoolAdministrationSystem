@@ -1,0 +1,137 @@
+@startuml ERD-Diagram
+
+title Mophane Primary School Administration System - ERD
+
+!define table(x) entity x << (T,#FFAAAA) >>
+!define pk(x) <b><color:#b8861b><&key></color> x</b>
+!define fk(x) <color:#aaaaaa><&key></color> x
+
+table(users) {
+  pk(id): INT AUTO_INCREMENT
+  --
+  username: VARCHAR(50) UNIQUE NOT NULL
+  password: VARCHAR(255) NOT NULL
+  role: ENUM('ADMIN','TEACHER','PARENT') NOT NULL
+  email: VARCHAR(100) UNIQUE
+  created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+}
+
+table(students) {
+  pk(student_id): INT AUTO_INCREMENT
+  --
+  name: VARCHAR(50) NOT NULL
+  surname: VARCHAR(50) NOT NULL
+  birth_cert_no: VARCHAR(9) UNIQUE NOT NULL
+  gender: ENUM('M','F') NOT NULL
+  date_of_birth: DATE NOT NULL
+  address: TEXT
+  guardian_name: VARCHAR(100) NOT NULL
+  guardian_contact: VARCHAR(15) NOT NULL
+  guardian_email: VARCHAR(100)
+  registration_date: DATE NOT NULL
+  status: ENUM('ACTIVE','INACTIVE','TRANSFERRED','GRADUATED') DEFAULT 'ACTIVE'
+  fk(class_id): INT
+  average_grade: DECIMAL(5,2) DEFAULT 0.00
+  notes: TEXT
+  fk(user_id): INT
+}
+
+table(teachers) {
+  pk(teacher_id): INT AUTO_INCREMENT
+  --
+  name: VARCHAR(50) NOT NULL
+  surname: VARCHAR(50) NOT NULL
+  omang_passport: VARCHAR(20) UNIQUE NOT NULL
+  gender: ENUM('M','F') NOT NULL
+  date_of_birth: DATE NOT NULL
+  address: TEXT
+  contact: VARCHAR(15) NOT NULL
+  email: VARCHAR(100) UNIQUE NOT NULL
+  qualifications: TEXT
+  join_date: DATE NOT NULL
+  fk(user_id): INT
+}
+
+table(administrators) {
+  pk(admin_id): INT AUTO_INCREMENT
+  --
+  name: VARCHAR(50) NOT NULL
+  surname: VARCHAR(50) NOT NULL
+  employee_id: VARCHAR(20) UNIQUE NOT NULL
+  contact: VARCHAR(15) NOT NULL
+  email: VARCHAR(100) UNIQUE NOT NULL
+  fk(user_id): INT
+}
+
+table(classes) {
+  pk(class_id): INT AUTO_INCREMENT
+  --
+  class_name: VARCHAR(50) UNIQUE NOT NULL
+  fk(teacher_id): INT
+  capacity: INT DEFAULT 30
+  current_enrollment: INT DEFAULT 0
+  academic_year: VARCHAR(9) NOT NULL
+}
+
+table(subjects) {
+  pk(subject_id): INT AUTO_INCREMENT
+  --
+  subject_name: VARCHAR(100) UNIQUE NOT NULL
+  description: TEXT
+  credits: INT DEFAULT 1
+}
+
+table(grades) {
+  pk(grade_id): INT AUTO_INCREMENT
+  --
+  fk(student_id): INT NOT NULL
+  fk(subject_id): INT NOT NULL
+  grade: DECIMAL(5,2) NOT NULL
+  date_recorded: DATE NOT NULL
+  remarks: TEXT
+}
+
+table(enrollments) {
+  pk(enrollment_id): INT AUTO_INCREMENT
+  --
+  fk(student_id): INT NOT NULL
+  fk(class_id): INT NOT NULL
+  enrollment_date: DATE NOT NULL
+  status: ENUM('ACTIVE','COMPLETED','DROPPED') DEFAULT 'ACTIVE'
+}
+
+table(teacher_subjects) {
+  fk(teacher_id): INT NOT NULL
+  fk(subject_id): INT NOT NULL
+  --
+  PRIMARY KEY (teacher_id, subject_id)
+}
+
+table(class_subjects) {
+  fk(class_id): INT NOT NULL
+  fk(subject_id): INT NOT NULL
+  --
+  PRIMARY KEY (class_id, subject_id)
+}
+
+' Relationships
+users ||--o{ students : "user_id"
+users ||--o{ teachers : "user_id"
+users ||--o{ administrators : "user_id"
+
+classes ||--o{ students : "class_id"
+teachers ||--o{ classes : "teacher_id"
+
+students ||--o{ grades : "student_id"
+subjects ||--o{ grades : "subject_id"
+
+students ||--o{ enrollments : "student_id"
+classes ||--o{ enrollments : "class_id"
+
+teachers ||--o{ teacher_subjects : "teacher_id"
+subjects ||--o{ teacher_subjects : "subject_id"
+
+classes ||--o{ class_subjects : "class_id"
+subjects ||--o{ class_subjects : "subject_id"
+
+@enduml
